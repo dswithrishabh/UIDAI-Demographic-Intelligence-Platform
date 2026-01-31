@@ -21,7 +21,7 @@ export default function Home() {
     <div className="min-h-screen">
       {/* Animated Background */}
       <div className="animated-bg" />
-      
+
       {/* Sidebar */}
       <Sidebar
         selectedModel={selectedModel}
@@ -31,10 +31,10 @@ export default function Home() {
       />
 
       {/* Main Content */}
-      <main 
+      <main
         className=
-          "min-h-screen transition-all duration-300 pl-72"
-        
+        "min-h-screen transition-all duration-300 pl-72"
+
       >
         <div className="max-w-6xl mx-auto px-6 py-8">
           {/* Hero Section */}
@@ -43,14 +43,14 @@ export default function Home() {
               <Brain className="w-4 h-4" />
               AI Powered Governance
             </div>
-            
+
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-4 fade-in-up">
               <span className="glow-text">UIDAI</span> Demographic
               <br />
               <span className="text-primary">Intelligence Platform</span>
             </h1>
-            
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto fade-in-up" style={{ animationDelay: '100ms' }}>
+
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto fade-in-up whitespace-nowrap" style={{ animationDelay: '100ms' }}>
               Predict • Detect • Protect
             </p>
           </header>

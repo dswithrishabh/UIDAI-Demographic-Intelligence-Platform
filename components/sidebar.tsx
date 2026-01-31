@@ -2,6 +2,11 @@
 
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
+import { useState } from "react"
+import { ContactForm } from "@/components/ContactForm"
+import { Feedback } from "@/components/Feedback"
+
+
 import { 
   Brain, 
   TrendingUp, 
@@ -13,6 +18,8 @@ import {
   ChevronLeft,
   ChevronRight
 } from "lucide-react"
+
+
 
 interface SidebarProps {
   selectedModel: string
@@ -43,6 +50,10 @@ const models = [
 ]
 
 export function Sidebar({ selectedModel, onModelChange, isCollapsed, onToggleCollapse }: SidebarProps) {
+
+  const [openContact, setOpenContact] = useState(false)
+const [openFeedback, setOpenFeedback] = useState(false)
+
   return (
     <aside 
       className={cn(
@@ -50,6 +61,10 @@ export function Sidebar({ selectedModel, onModelChange, isCollapsed, onToggleCol
         isCollapsed ? "w-20" : "w-72"
       )}
     >
+      {openFeedback && (
+  <Feedback onClose={() => setOpenFeedback(false)} />
+)}
+
       {/* Header */}
       <div className="p-4 border-b border-border">
         <div className="flex items-center gap-3">
@@ -139,14 +154,23 @@ export function Sidebar({ selectedModel, onModelChange, isCollapsed, onToggleCol
         
         {!isCollapsed && (
           <>
-            <Button variant="outline" className="w-full justify-start gap-3 border-border hover:border-primary/50 hover:bg-primary/5 bg-transparent">
-              <MessageSquare className="w-4 h-4" />
-              Feedback
-            </Button>
-            <Button className="w-full justify-start gap-3 bg-primary hover:bg-primary/90 text-primary-foreground">
-              <Rocket className="w-4 h-4" />
-              Demo Signup
-            </Button>
+           <Button
+  onClick={() => setOpenFeedback(true)}
+  variant="outline"
+  className="w-full justify-start gap-3 border-border hover:border-primary/50 hover:bg-primary/5 bg-transparent"
+>
+  <MessageSquare className="w-4 h-4" />
+  Feedback
+</Button>
+
+           <Button
+  onClick={() => setOpenContact(true)}
+  className="w-full justify-start gap-3 bg-primary hover:bg-primary/90 text-primary-foreground"
+>
+  <Rocket className="w-4 h-4" />
+  Contact Us
+</Button>
+            {openContact && <ContactForm onClose={() => setOpenContact(false)} />}
           </>
         )}
       </div>
