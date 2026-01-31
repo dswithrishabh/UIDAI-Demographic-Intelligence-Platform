@@ -3,7 +3,7 @@
 import { useState } from "react"
 import { Sidebar } from "@/components/sidebar"
 import { ModelCard } from "@/components/model-cards"
-import { Brain, Shield, Cpu, Zap } from "lucide-react"
+import { Brain, Shield, Cpu, Zap, Menu } from "lucide-react"
 
 
 const stats = [
@@ -16,6 +16,7 @@ const stats = [
 export default function Home() {
   const [selectedModel, setSelectedModel] = useState("age-forecast")
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false)
+  const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false)
 
   return (
     <div className="min-h-screen">
@@ -28,15 +29,28 @@ export default function Home() {
         onModelChange={setSelectedModel}
         isCollapsed={isSidebarCollapsed}
         onToggleCollapse={() => setIsSidebarCollapsed(!isSidebarCollapsed)}
+        isMobileOpen={isMobileSidebarOpen}
+        onMobileClose={() => setIsMobileSidebarOpen(false)}
       />
+
+      {/* Mobile hamburger button */}
+      <button
+        onClick={() => setIsMobileSidebarOpen(true)}
+        className="lg:hidden fixed top-4 left-4 z-30 p-2 rounded-xl bg-primary/20 hover:bg-primary/30 border border-primary/30 text-primary transition-colors"
+        aria-label="Open menu"
+      >
+        <Menu className="w-6 h-6" />
+      </button>
 
       {/* Main Content */}
       <main
-        className=
-        "min-h-screen transition-all duration-300 pl-72"
-
+        className={`
+          min-h-screen transition-all duration-300
+          pl-0 pt-14 lg:pt-0
+          ${isSidebarCollapsed ? "lg:pl-20" : "lg:pl-72"}
+        `}
       >
-        <div className="max-w-6xl mx-auto px-6 py-8">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
           {/* Hero Section */}
           <header className="text-center mb-12">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-medium mb-6 fade-in-up">
@@ -44,13 +58,13 @@ export default function Home() {
               AI Powered Governance
             </div>
 
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-4 fade-in-up">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-4 fade-in-up text-center">
               <span className="glow-text">UIDAI</span> Demographic
               <br />
               <span className="text-primary">Intelligence Platform</span>
             </h1>
 
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto fade-in-up whitespace-nowrap" style={{ animationDelay: '100ms' }}>
+            <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto fade-in-up" style={{ animationDelay: '100ms' }}>
               Predict • Detect • Protect
             </p>
           </header>

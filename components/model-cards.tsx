@@ -191,8 +191,8 @@ export function ModelCard({ modelId }: ModelCardProps) {
   return (
     <div className="space-y-6 fade-in-up">
       {/* Header */}
-      <div className="glass-card rounded-2xl p-6 border border-border">
-        <div className="flex items-start gap-4">
+      <div className="glass-card rounded-2xl p-4 sm:p-6 border border-border">
+        <div className="flex flex-col sm:flex-row items-start gap-3 sm:gap-4">
           <div className="relative">
             <div className={cn(
               "w-14 h-14 rounded-2xl flex items-center justify-center",
@@ -209,16 +209,16 @@ export function ModelCard({ modelId }: ModelCardProps) {
               config.color === "emerald" && "bg-emerald-500/20"
             )} />
           </div>
-          <div>
-            <h2 className="text-2xl font-bold text-foreground">{config.title}</h2>
-            <p className="text-muted-foreground mt-1">{config.subtitle}</p>
+          <div className="min-w-0">
+            <h2 className="text-xl sm:text-2xl font-bold text-foreground">{config.title}</h2>
+            <p className="text-sm sm:text-base text-muted-foreground mt-1">{config.subtitle}</p>
           </div>
         </div>
       </div>
 
       {/* Input Mode Toggle */}
       <div className="glass-card rounded-2xl p-2 border border-border">
-        <div className="grid grid-cols-2 gap-2">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
           <button
             type="button"
             onClick={() => handleModeChange("csv")}
@@ -256,7 +256,7 @@ export function ModelCard({ modelId }: ModelCardProps) {
           onClearFile={handleClearFile}
         />
       ) : (
-        <div className="glass-card rounded-2xl p-6 border border-border">
+        <div className="glass-card rounded-2xl p-4 sm:p-6 border border-border">
           <LocationSelector
             selectedState={selectedState}
             selectedDistrict={selectedDistrict}

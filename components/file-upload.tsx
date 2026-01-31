@@ -34,8 +34,8 @@ export function FileUpload({ onFileUpload, uploadedFile, onClearFile }: FileUplo
 
   if (uploadedFile) {
     return (
-      <div className="glass-card rounded-2xl p-6 border border-primary/30 fade-in-up">
-        <div className="flex items-center justify-between">
+      <div className="glass-card rounded-2xl p-4 sm:p-6 border border-primary/30 fade-in-up">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <div className="flex items-center gap-4">
             <div className="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center">
               <CheckCircle2 className="w-6 h-6 text-primary" />
@@ -64,7 +64,7 @@ export function FileUpload({ onFileUpload, uploadedFile, onClearFile }: FileUplo
     <div
       {...getRootProps()}
       className={cn(
-        "glass-card rounded-2xl p-8 border-2 border-dashed cursor-pointer transition-all duration-300",
+        "glass-card rounded-2xl p-6 sm:p-8 border-2 border-dashed cursor-pointer transition-all duration-300",
         "hover:border-primary/50 hover:bg-primary/5",
         isDragActive 
           ? "border-primary bg-primary/10 glow-cyan" 

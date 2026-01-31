@@ -16,7 +16,8 @@ import {
   MessageSquare, 
   Rocket,
   ChevronLeft,
-  ChevronRight
+  ChevronRight,
+  X
 } from "lucide-react"
 
 
@@ -26,6 +27,8 @@ interface SidebarProps {
   onModelChange: (model: string) => void
   isCollapsed: boolean
   onToggleCollapse: () => void
+  isMobileOpen?: boolean
+  onMobileClose?: () => void
 }
 
 const models = [
@@ -49,57 +52,81 @@ const models = [
   }
 ]
 
-export function Sidebar({ selectedModel, onModelChange, isCollapsed, onToggleCollapse }: SidebarProps) {
+export function Sidebar({ selectedModel, onModelChange, isCollapsed, onToggleCollapse, isMobileOpen = false, onMobileClose }: SidebarProps) {
 
   const [openContact, setOpenContact] = useState(false)
-const [openFeedback, setOpenFeedback] = useState(false)
+  const [openFeedback, setOpenFeedback] = useState(false)
 
   return (
-    <aside 
-      className={cn(
-        "fixed left-0 top-0 h-full glass-card border-r border-border z-50 transition-all duration-300 flex flex-col",
-        isCollapsed ? "w-20" : "w-72"
-      )}
-    >
+    <>
+      {/* Mobile backdrop overlay */}
+      <div 
+        className={cn(
+          "fixed inset-0 bg-black/60 backdrop-blur-sm z-40 lg:hidden transition-opacity duration-300",
+          isMobileOpen ? "opacity-100" : "opacity-0 pointer-events-none"
+        )}
+        onClick={onMobileClose}
+        aria-hidden="true"
+      />
+      <aside 
+        className={cn(
+          "fixed left-0 top-0 h-full glass-card border-r border-border z-50 transition-all duration-300 flex flex-col",
+          "lg:translate-x-0",
+          (isMobileOpen || !isCollapsed) ? "w-72" : "w-20",
+          isMobileOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
+        )}
+      >
       {openFeedback && (
   <Feedback onClose={() => setOpenFeedback(false)} />
 )}
 
       {/* Header */}
       <div className="p-4 border-b border-border">
-        <div className="flex items-center gap-3">
-          <div className="relative">
-            <div className="w-10 h-10 rounded-xl bg-primary/20 flex items-center justify-center">
-              <Brain className="w-6 h-6 text-primary" />
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="relative flex-shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-primary/20 flex items-center justify-center">
+                <Brain className="w-6 h-6 text-primary" />
+              </div>
+              <div className="absolute -inset-1 bg-primary/20 rounded-xl blur-lg pulse-ring" />
             </div>
-            <div className="absolute -inset-1 bg-primary/20 rounded-xl blur-lg pulse-ring" />
+            {(!isCollapsed || isMobileOpen) && (
+              <div className="fade-in-up min-w-0">
+                <h2 className="font-bold text-foreground">Model Control</h2>
+                <p className="text-xs text-muted-foreground">AI Panel</p>
+              </div>
+            )}
           </div>
-          {!isCollapsed && (
-            <div className="fade-in-up">
-              <h2 className="font-bold text-foreground">Model Control</h2>
-              <p className="text-xs text-muted-foreground">AI Panel</p>
-            </div>
-          )}
+          <button
+            onClick={onMobileClose}
+            className="lg:hidden p-2 rounded-lg hover:bg-primary/10 text-muted-foreground hover:text-foreground transition-colors flex-shrink-0"
+            aria-label="Close menu"
+          >
+            <X className="w-5 h-5" />
+          </button>
         </div>
       </div>
 
-      {/* Toggle Button */}
+      {/* Toggle Button - hidden on mobile */}
       <button
         onClick={onToggleCollapse}
-        className="absolute -right-3 top-20 w-6 h-6 rounded-full bg-primary flex items-center justify-center text-primary-foreground hover:scale-110 transition-transform"
+        className="absolute -right-3 top-20 w-6 h-6 rounded-full bg-primary flex items-center justify-center text-primary-foreground hover:scale-110 transition-transform hidden lg:flex"
       >
         {isCollapsed ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
       </button>
 
       {/* Model Selection */}
       <div className="flex-1 p-4 space-y-2 overflow-y-auto">
-        {!isCollapsed && (
+        {(!isCollapsed || isMobileOpen) && (
           <p className="text-xs text-muted-foreground uppercase tracking-wider mb-4">Select Model</p>
         )}
         {models.map((model, index) => (
           <button
             key={model.id}
-            onClick={() => onModelChange(model.id)}
+            onClick={() => {
+              onModelChange(model.id)
+              onMobileClose?.()
+            }}
             className={cn(
               "w-full rounded-xl p-3 text-left transition-all duration-300 group",
               "hover:bg-primary/10 hover:border-primary/30",
@@ -119,7 +146,7 @@ const [openFeedback, setOpenFeedback] = useState(false)
               )}>
                 <model.icon className="w-5 h-5" />
               </div>
-              {!isCollapsed && (
+              {(!isCollapsed || isMobileOpen) && (
                 <div className="min-w-0 flex-1">
                   <p className={cn(
                     "font-medium truncate transition-colors",
@@ -145,14 +172,14 @@ const [openFeedback, setOpenFeedback] = useState(false)
           rel="noopener noreferrer"
           className={cn(
             "flex items-center gap-3 p-3 rounded-xl bg-secondary/30 hover:bg-secondary/50 transition-colors",
-            isCollapsed && "justify-center"
+            isCollapsed && !isMobileOpen && "justify-center"
           )}
         >
           <Globe className="w-5 h-5 text-primary" />
-          {!isCollapsed && <span className="text-sm">UIDAI Official</span>}
+          {(!isCollapsed || isMobileOpen) && <span className="text-sm">UIDAI Official</span>}
         </a>
         
-        {!isCollapsed && (
+        {(!isCollapsed || isMobileOpen) && (
           <>
            <Button
   onClick={() => setOpenFeedback(true)}
@@ -175,5 +202,6 @@ const [openFeedback, setOpenFeedback] = useState(false)
         )}
       </div>
     </aside>
+    </>
   )
 }

@@ -37,8 +37,8 @@ export function ContactForm({ onClose }: ContactFormProps) {
   }
 
   return (
-    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-[100]">
-      <div className="bg-background p-6 rounded-2xl w-[400px] relative shadow-xl">
+    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-[100] p-4">
+      <div className="bg-background p-4 sm:p-6 rounded-2xl w-full max-w-[400px] relative shadow-xl max-h-[90vh] overflow-y-auto">
         
         <button
           onClick={onClose}

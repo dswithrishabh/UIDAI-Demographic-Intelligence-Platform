@@ -22,7 +22,7 @@ export function DataTable({ data, maxRows = 50 }: DataTableProps) {
               {columns.map((column) => (
                 <th
                   key={column}
-                  className="px-4 py-3 text-left text-xs font-semibold text-primary uppercase tracking-wider whitespace-nowrap"
+                  className="px-3 sm:px-4 py-2 sm:py-3 text-left text-[10px] sm:text-xs font-semibold text-primary uppercase tracking-wider whitespace-nowrap"
                 >
                   {column.replace(/_/g, ' ')}
                 </th>
@@ -49,7 +49,7 @@ export function DataTable({ data, maxRows = 50 }: DataTableProps) {
                     <td
                       key={column}
                       className={cn(
-                        "px-4 py-3 text-sm whitespace-nowrap",
+                        "px-3 sm:px-4 py-2 sm:py-3 text-xs sm:text-sm whitespace-nowrap",
                         isHighRisk && "font-semibold",
                         isNormal && "font-semibold",
                         !isRiskStatus && "text-foreground"
