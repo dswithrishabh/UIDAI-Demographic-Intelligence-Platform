@@ -4,6 +4,8 @@ import { useState } from "react"
 import { Sidebar } from "@/components/sidebar"
 import { ModelCard } from "@/components/model-cards"
 import { Brain, Shield, Cpu, Zap, Menu } from "lucide-react"
+import { ChatBot } from "@/components/ChatBot"
+import { AuthButton } from "@/components/auth/AuthButton"
 
 
 const stats = [
@@ -41,6 +43,11 @@ export default function Home() {
       >
         <Menu className="w-6 h-6" />
       </button>
+
+      {/* Auth button - top right */}
+      <div className="fixed top-4 right-4 z-30 lg:top-6 lg:right-8">
+        <AuthButton />
+      </div>
 
       {/* Main Content */}
       <main
@@ -102,6 +109,9 @@ export default function Home() {
           </footer>
         </div>
       </main>
+
+      {/* AI Chatbot Assistant */}
+      <ChatBot />
     </div>
   )
 }

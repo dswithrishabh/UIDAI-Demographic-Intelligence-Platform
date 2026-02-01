@@ -17,7 +17,8 @@ import {
   Rocket,
   ChevronLeft,
   ChevronRight,
-  X
+  X,
+  Info
 } from "lucide-react"
 
 
@@ -56,6 +57,7 @@ export function Sidebar({ selectedModel, onModelChange, isCollapsed, onToggleCol
 
   const [openContact, setOpenContact] = useState(false)
   const [openFeedback, setOpenFeedback] = useState(false)
+  const [openAbout, setOpenAbout] = useState(false)
 
   return (
     <>
@@ -77,8 +79,47 @@ export function Sidebar({ selectedModel, onModelChange, isCollapsed, onToggleCol
         )}
       >
       {openFeedback && (
-  <Feedback onClose={() => setOpenFeedback(false)} />
-)}
+        <Feedback onClose={() => setOpenFeedback(false)} />
+      )}
+
+      {/* About Modal */}
+      {openAbout && (
+        <div 
+          className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[100] flex items-center justify-center p-4"
+          onClick={() => setOpenAbout(false)}
+        >
+          <div 
+            className="glass-card rounded-2xl border border-border shadow-2xl max-w-lg w-full max-h-[85vh] overflow-y-auto"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="p-6">
+              <div className="flex items-center justify-between mb-4">
+                <div className="flex items-center gap-2">
+                  <div className="w-10 h-10 rounded-xl bg-primary/20 flex items-center justify-center">
+                    <Info className="w-5 h-5 text-primary" />
+                  </div>
+                  <h3 className="text-lg font-bold text-foreground">About This Platform</h3>
+                </div>
+                <button
+                  onClick={() => setOpenAbout(false)}
+                  className="p-2 rounded-lg hover:bg-primary/10 text-muted-foreground hover:text-foreground transition-colors"
+                  aria-label="Close"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+              <div className="space-y-4 text-sm text-muted-foreground leading-relaxed">
+                <p>
+                  The UIDAI Demographic Intelligence Platform, developed by Team 45 during the UIDAI AI Hackathon 2026, reimagines how India&apos;s demographic data can be harnessed for governance. Built to address real-world challenges faced by administrators and policymakers, the platform shifts demographic analysis from reactive hindsight to proactive foresight: rather than responding to patterns after they emerge, it leverages AI to anticipate shifts in age structure, migration, and life events before they become critical. By combining predictive age-wise forecasting with early risk and anomaly detection, it empowers planners to act before demographic pressures strain public services, infrastructure, and social protection systems.
+                </p>
+                <p>
+                  The platform rests on the principle that effective public policy must be grounded in timely, forward-looking intelligence rather than lagging indicators. Its capabilities—predictive demographic forecasting, AI-driven early warning of anomalies, and life event intelligence derived from demographic patterns—are delivered through a secure, scalable architecture aligned with public-sector requirements. Together, these enable evidence-based planning, resource allocation, and social protection so that decisions are informed by what is likely to happen next, not only what has already occurred.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Header */}
       <div className="p-4 border-b border-border">
@@ -166,6 +207,20 @@ export function Sidebar({ selectedModel, onModelChange, isCollapsed, onToggleCol
 
       {/* Footer Actions */}
       <div className="p-4 border-t border-border space-y-2">
+        <Button
+          onClick={() => {
+            setOpenAbout(true)
+            onMobileClose?.()
+          }}
+          variant="outline"
+          className={cn(
+            "w-full justify-start gap-3 border-border hover:border-primary/50 hover:bg-primary/5 bg-transparent",
+            isCollapsed && !isMobileOpen && "justify-center"
+          )}
+        >
+          <Info className="w-5 h-5 text-primary flex-shrink-0" />
+          {(!isCollapsed || isMobileOpen) && <span className="text-sm">About</span>}
+        </Button>
         <a
           href="https://uidai.gov.in/"
           target="_blank"
