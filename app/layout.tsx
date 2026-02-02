@@ -2,7 +2,6 @@ import React from "react"
 import type { Metadata, Viewport } from 'next'
 import { Inter, Geist_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
-import { SessionProvider } from '@/components/providers/SessionProvider'
 import './globals.css'
 
 const _inter = Inter({ subsets: ["latin"] });
@@ -45,10 +44,8 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`font-sans antialiased`}>
-        <SessionProvider>
-          {children}
-          <Analytics />
-        </SessionProvider>
+        {children}
+        <Analytics />
       </body>
     </html>
   )
